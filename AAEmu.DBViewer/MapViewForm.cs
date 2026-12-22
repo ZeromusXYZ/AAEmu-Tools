@@ -1,5 +1,6 @@
 ﻿using AAEmu.DBViewer.DbDefs;
 using AAEmu.DBViewer.utils;
+using AAEmu.DBViewer.utils.io;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -12,7 +13,7 @@ using System.Linq;
 using System.Numerics;
 using System.Windows.Forms;
 using System.Xml;
-using AAEmu.DBViewer.utils.io;
+using System.Xml.Linq;
 
 namespace AAEmu.DBViewer
 {
@@ -51,6 +52,13 @@ namespace AAEmu.DBViewer
         private Font crossFont = null;
         private float crossFontScale = 0f;
         private RectangleF viewCullRect = new RectangleF();
+
+        private string FilterText { get; set; } = string.Empty;
+
+        private bool IsFilteredText(string t)
+        {
+            return !string.IsNullOrWhiteSpace(FilterText) && t.Contains(FilterText, StringComparison.OrdinalIgnoreCase);
+        }
 
         private Pen GetThinPen(Color color)
         {
@@ -226,7 +234,7 @@ namespace AAEmu.DBViewer
             if (currentInstance != null)
             {
                 cursorZoneKey = 0;
-                foreach (var (zoneKey, zoneInfo)in currentInstance.zones)
+                foreach (var (zoneKey, zoneInfo) in currentInstance.zones)
                 {
                     if (zoneInfo.Contains(cursorCoords))
                     {
@@ -414,82 +422,17 @@ namespace AAEmu.DBViewer
                     }
                 }
                 else
-                if (item is MapViewPath path)
-                {
-                    var fn = Path.Combine(Application.StartupPath, "data", "path.menu");
-                    if (File.Exists(fn))
+                    if (item is MapViewPath path)
                     {
-                        var lines = File.ReadAllLines(fn).ToList();
-                        foreach (var line in lines)
+                        var fn = Path.Combine(Application.StartupPath, "data", "path.menu");
+                        if (File.Exists(fn))
                         {
-                            var s = line;
-                            s = s.Replace("{NAME}", path.PathName);
-                            s = s.Replace("{ID}", path.TypeId.ToString());
-                            s = s.Replace("\\n", "\n");
-                            var vals = s.Split(';');
-                            if (vals.Length != 2)
-                                continue;
-
-                            AddMenuItem(parent, vals[0], vals[1]);
-                        }
-                        return true;
-                    }
-                }
-                else
-                if (item is MapViewPoI PoI)
-                {
-                    var fn = Path.Combine(Application.StartupPath, "data", PoI.TypeName + ".menu");
-                    if (File.Exists(fn))
-                    {
-                        var lines = File.ReadAllLines(fn).ToList();
-                        foreach (var line in lines)
-                        {
-                            if (string.IsNullOrWhiteSpace(line))
-                                continue;
-                            var spawnerEntries = new List<long>();
-                            spawnerEntries.Add(0);
-
-                            var npc_spawner_npcs = new List<GameNpcSpawnerNpc>();
-                            npc_spawner_npcs.Add(new GameNpcSpawnerNpc());
-                            if ((line.Contains("{SPAWNER_ID}")) && (PoI.SourceObject is GameNpc npc))
-                            {
-                                npc_spawner_npcs = AaDb.GetNpcSpawnerNpcsByNpcId(npc.Id);
-                                if (npc_spawner_npcs.Count > 0)
-                                {
-                                    spawnerEntries.Clear();
-                                    foreach (var spawner in npc_spawner_npcs)
-                                        spawnerEntries.Add(spawner.NpcSpawnerId);
-                                }
-
-
-                            }
-                            foreach (var entry in npc_spawner_npcs)
+                            var lines = File.ReadAllLines(fn).ToList();
+                            foreach (var line in lines)
                             {
                                 var s = line;
-                                s = s.Replace("{NAME}", PoI.Name);
-                                s = s.Replace("{ID}", PoI.TypeId.ToString());
-                                s = s.Replace("{X}", PoI.Coord.X.ToString());
-                                s = s.Replace("{Y}", PoI.Coord.Y.ToString());
-                                s = s.Replace("{Z}", PoI.Coord.Z.ToString());
-                                s = s.Replace("{RADIUS}", PoI.Radius.ToString());
-                                if (s.Contains("{SPAWNER_ID}"))
-                                {
-                                    if (entry.NpcSpawnerId <= 0)
-                                        continue; // skip is this entry does not have a spawner
-                                    s = s.Replace("{SPAWNER_ID}", entry.NpcSpawnerId.ToString());
-
-                                    if (AaDb.DbNpcSpawners.TryGetValue(entry.NpcSpawnerId, out var spawner))
-                                    {
-                                        s = s.Replace("{SPAWNER_MIN_POPULATION}", spawner.MinPopulation.ToString());
-                                        s = s.Replace("{SPAWNER_MAX_POPULATION}", spawner.MaxPopulation.ToString());
-                                        s = s.Replace("{SPAWNER_RESPAWN_DELAY_MIN}", spawner.SpawnDelayMin.ToString());
-                                        s = s.Replace("{SPAWNER_RESPAWN_DELAY_MAX}", spawner.SpawnDelayMax.ToString());
-                                        s = s.Replace("{SPAWNER_START_TIME}", spawner.StartTime.ToString());
-                                        s = s.Replace("{SPAWNER_END_TIME}", spawner.EndTime.ToString());
-                                        s = s.Replace("{SPAWNER_NAME}", spawner.Name);
-                                        s = s.Replace("{SPAWNER_COMMENT}", spawner.Comment);
-                                    }
-                                }
+                                s = s.Replace("{NAME}", path.PathName);
+                                s = s.Replace("{ID}", path.TypeId.ToString());
                                 s = s.Replace("\\n", "\n");
                                 var vals = s.Split(';');
                                 if (vals.Length != 2)
@@ -497,10 +440,75 @@ namespace AAEmu.DBViewer
 
                                 AddMenuItem(parent, vals[0], vals[1]);
                             }
+                            return true;
                         }
-                        return true;
                     }
-                }
+                    else
+                        if (item is MapViewPoI PoI)
+                        {
+                            var fn = Path.Combine(Application.StartupPath, "data", PoI.TypeName + ".menu");
+                            if (File.Exists(fn))
+                            {
+                                var lines = File.ReadAllLines(fn).ToList();
+                                foreach (var line in lines)
+                                {
+                                    if (string.IsNullOrWhiteSpace(line))
+                                        continue;
+                                    var spawnerEntries = new List<long>();
+                                    spawnerEntries.Add(0);
+
+                                    var npc_spawner_npcs = new List<GameNpcSpawnerNpc>();
+                                    npc_spawner_npcs.Add(new GameNpcSpawnerNpc());
+                                    if ((line.Contains("{SPAWNER_ID}")) && (PoI.SourceObject is GameNpc npc))
+                                    {
+                                        npc_spawner_npcs = AaDb.GetNpcSpawnerNpcsByNpcId(npc.Id);
+                                        if (npc_spawner_npcs.Count > 0)
+                                        {
+                                            spawnerEntries.Clear();
+                                            foreach (var spawner in npc_spawner_npcs)
+                                                spawnerEntries.Add(spawner.NpcSpawnerId);
+                                        }
+
+
+                                    }
+                                    foreach (var entry in npc_spawner_npcs)
+                                    {
+                                        var s = line;
+                                        s = s.Replace("{NAME}", PoI.Name);
+                                        s = s.Replace("{ID}", PoI.TypeId.ToString());
+                                        s = s.Replace("{X}", PoI.Coord.X.ToString());
+                                        s = s.Replace("{Y}", PoI.Coord.Y.ToString());
+                                        s = s.Replace("{Z}", PoI.Coord.Z.ToString());
+                                        s = s.Replace("{RADIUS}", PoI.Radius.ToString());
+                                        if (s.Contains("{SPAWNER_ID}"))
+                                        {
+                                            if (entry.NpcSpawnerId <= 0)
+                                                continue; // skip is this entry does not have a spawner
+                                            s = s.Replace("{SPAWNER_ID}", entry.NpcSpawnerId.ToString());
+
+                                            if (AaDb.DbNpcSpawners.TryGetValue(entry.NpcSpawnerId, out var spawner))
+                                            {
+                                                s = s.Replace("{SPAWNER_MIN_POPULATION}", spawner.MinPopulation.ToString());
+                                                s = s.Replace("{SPAWNER_MAX_POPULATION}", spawner.MaxPopulation.ToString());
+                                                s = s.Replace("{SPAWNER_RESPAWN_DELAY_MIN}", spawner.SpawnDelayMin.ToString());
+                                                s = s.Replace("{SPAWNER_RESPAWN_DELAY_MAX}", spawner.SpawnDelayMax.ToString());
+                                                s = s.Replace("{SPAWNER_START_TIME}", spawner.StartTime.ToString());
+                                                s = s.Replace("{SPAWNER_END_TIME}", spawner.EndTime.ToString());
+                                                s = s.Replace("{SPAWNER_NAME}", spawner.Name);
+                                                s = s.Replace("{SPAWNER_COMMENT}", spawner.Comment);
+                                            }
+                                        }
+                                        s = s.Replace("\\n", "\n");
+                                        var vals = s.Split(';');
+                                        if (vals.Length != 2)
+                                            continue;
+
+                                        AddMenuItem(parent, vals[0], vals[1]);
+                                    }
+                                }
+                                return true;
+                            }
+                        }
 
             }
             catch (Exception e)
@@ -676,11 +684,13 @@ namespace AAEmu.DBViewer
             return new Point((int)x, (int)y * -1);
         }
 
-        private void DrawCross(Graphics g, float x, float y, Color color, string name)
+        private void DrawCross(Graphics g, float x, float y, Color color, string name, bool showAsFiltered)
         {
             int crossSize = Math.Max((int)(6f / viewScale) + 1, 5);
             var pen = GetThinPen(color);
             var pos = CoordToPixel(x, y);
+            if (showAsFiltered)
+                pen = Pens.Red;
             g.DrawLine(pen, ViewOffset.X + pos.X, ViewOffset.Y + pos.Y - crossSize, ViewOffset.X + x, ViewOffset.Y + pos.Y + crossSize);
             g.DrawLine(pen, ViewOffset.X + pos.X - crossSize, ViewOffset.Y + pos.Y, ViewOffset.X + pos.X + crossSize, ViewOffset.Y + pos.Y);
             if (name != string.Empty)
@@ -704,9 +714,11 @@ namespace AAEmu.DBViewer
             }
         }
 
-        private void DrawRadius(Graphics g, float x, float y, Color color, string name, float radius)
+        private void DrawRadius(Graphics g, float x, float y, Color color, string name, float radius, bool showAsFiltered)
         {
             var pen = GetThinPen(color);
+            if (showAsFiltered)
+                pen = Pens.Red;
             var pos = CoordToPixel(x, y);
             var tl = CoordToPixel(x - radius, y + radius);
             g.DrawEllipse(pen, new RectangleF(ViewOffset.X + tl.X, ViewOffset.Y + tl.Y, radius * 2f, radius * 2f));
@@ -973,7 +985,7 @@ namespace AAEmu.DBViewer
                 {
                     // Draw Startpoint
                     first = false;
-                    DrawCross(g, p.X, p.Y, path.Color, showName ? path.PathName : "");
+                    DrawCross(g, p.X, p.Y, path.Color, showName ? path.PathName : "", IsFilteredText(path.PathName));
                 }
                 else
                 {
@@ -981,6 +993,9 @@ namespace AAEmu.DBViewer
                     var pen = new Pen(path.Color);
                     if (path == topMostPath)
                         pen = new Pen(Color.Yellow);
+
+                    if (IsFilteredText(path.PathName))
+                        pen = Pens.Red;
 
                     pen.Width = (int)(3f / viewScale) + 1;
                     if (path.DrawStyle == 1)
@@ -1003,7 +1018,7 @@ namespace AAEmu.DBViewer
             // Create a local version of the graphics object for the PictureBox.
             try
             {
-                Graphics g = e.Graphics;
+                var g = e.Graphics;
 
                 g.ScaleTransform(viewScale, viewScale);
                 viewCullRect = new RectangleF(0, 0, pView.ClientSize.Width / viewScale, pView.ClientSize.Height / viewScale);
@@ -1059,9 +1074,9 @@ namespace AAEmu.DBViewer
                         }
 
                         if (p.Radius <= 3f)
-                            DrawCross(g, p.Coord.X, p.Coord.Y, col, label);
+                            DrawCross(g, p.Coord.X, p.Coord.Y, col, label, IsFilteredText(p.Name));
                         else
-                            DrawRadius(g, p.Coord.X, p.Coord.Y, col, label, p.Radius);
+                            DrawRadius(g, p.Coord.X, p.Coord.Y, col, label, p.Radius, IsFilteredText(p.Name));
                     }
 
                 // Draw Quest Sign spheres
@@ -1069,9 +1084,9 @@ namespace AAEmu.DBViewer
                     foreach (var p in quest_sign_sphere)
                     {
                         if (p.Radius <= 3f)
-                            DrawCross(g, p.Coord.X, p.Coord.Y, p.PoIColor, tsbNamesQuestSphere.Checked ? p.Name : "");
+                            DrawCross(g, p.Coord.X, p.Coord.Y, p.PoIColor, tsbNamesQuestSphere.Checked ? p.Name : "", IsFilteredText(p.Name));
                         else
-                            DrawRadius(g, p.Coord.X, p.Coord.Y, p.PoIColor, tsbNamesQuestSphere.Checked ? p.Name : "", p.Radius);
+                            DrawRadius(g, p.Coord.X, p.Coord.Y, p.PoIColor, tsbNamesQuestSphere.Checked ? p.Name : "", p.Radius, IsFilteredText(p.Name));
                     }
 
                 // Draw Paths
@@ -1193,7 +1208,7 @@ namespace AAEmu.DBViewer
                 // Ruler
                 if ((rulerCoords.X != 0) || (rulerCoords.Y != 0))
                 {
-                    DrawCross(g, rulerCoords.X, rulerCoords.Y, Color.Red, "");
+                    DrawCross(g, rulerCoords.X, rulerCoords.Y, Color.Red, "", false);
                     // Draw Line
                     var pen = new Pen(Color.Red);
                     pen.Width = (int)(3f / viewScale) + 1;
@@ -1204,6 +1219,7 @@ namespace AAEmu.DBViewer
             }
             catch
             {
+                //
             }
             updateStatusBar();
         }
@@ -1728,6 +1744,13 @@ namespace AAEmu.DBViewer
             viewScale = 0.05f;
             pb.Invalidate();
             pb.Refresh();
+        }
+
+        private void TSTBFilter_TextChanged(object sender, EventArgs e)
+        {
+            FilterText = TSTBFilter.Text.Trim();
+            pView.Refresh();
+            updateStatusBar();
         }
     }
 

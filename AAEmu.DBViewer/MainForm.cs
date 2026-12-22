@@ -992,6 +992,7 @@ namespace AAEmu.DBViewer
             loading.Show();
             loading.ShowInfo("Opening: " + Path.GetFileName(openFileName));
 
+            ClientFileManager.ClearSources();
             ClientFileManager.Initialize([openFileName]);
 
             if (ClientFileManager.HasValidSources())
@@ -3057,7 +3058,7 @@ namespace AAEmu.DBViewer
             Properties.Settings.Default.GamePakFileName = profile.GamePakFile;
             Properties.Settings.Default.DefaultGameLanguage = profile.Locale;
 
-            bool failed = !LoadServerDB(false);
+            var failed = !LoadServerDB(false);
 
             if (!failed && !DoFindGameClient(false, false))
                 failed = true;
@@ -3381,6 +3382,7 @@ namespace AAEmu.DBViewer
                         sl.Add(rs.ReadLine().Trim().ToLower());
                     }
                 }
+
                 var currentDoodadId = 0;
                 var currentDoodadCat = 0;
                 var resultList = new List<Tuple<long, Vector3>>();
@@ -3414,59 +3416,63 @@ namespace AAEmu.DBViewer
                     {
                         if (
                             !float.TryParse(l[3], NumberStyles.Any, CultureInfo.InvariantCulture, out var posX) ||
-                             !float.TryParse(l[5], NumberStyles.Any, CultureInfo.InvariantCulture, out var posY) ||
-                              !float.TryParse(l[7], NumberStyles.Any, CultureInfo.InvariantCulture, out var posZ)
-                            )
+                            !float.TryParse(l[5], NumberStyles.Any, CultureInfo.InvariantCulture, out var posY) ||
+                            !float.TryParse(l[7], NumberStyles.Any, CultureInfo.InvariantCulture, out var posZ)
+                        )
                             continue;
                         posX += (cellX * 1024f);
                         posY += (cellY * 1024f);
-                        map.AddPoI(posX, posY, posZ, (AaDb.DbDoodadAlmighties.GetValueOrDefault(currentDoodadId)?.NameLocalized ?? "DoodadId: ") + $" ({currentDoodadId})", Color.YellowGreen, 0, "doodad", currentDoodadId, null);
+                        map.AddPoI(posX, posY, posZ,
+                            (AaDb.DbDoodadAlmighties.GetValueOrDefault(currentDoodadId)?.NameLocalized ??
+                             "DoodadId: ") + $" ({currentDoodadId})", Color.YellowGreen, 0, "doodad", currentDoodadId,
+                            null);
                         resultList.Add(new Tuple<long, Vector3>(currentDoodadId, new Vector3(posX, posY, posZ)));
                     }
                 }
 
-                if (resultList.Count > 0 &&
+                /*
+                if (resultList.Count <= 0 ||
                     MessageBox.Show($"Do you want to add {resultList.Count} doodads to the doodads search page?",
-                        "Confirmation", MessageBoxButtons.YesNo) == DialogResult.Yes)
+                        "Confirmation", MessageBoxButtons.YesNo) != DialogResult.Yes)
+                    continue;
+
+                using var loading = new LoadingForm();
+                loading.ShowInfo($"Adding {resultList.Count} Doodads");
+                loading.Show();
+                dgvDoodads.Hide();
+                dgvDoodads.Rows.Clear();
+                var c = 0;
+                foreach (var tuple in resultList)
                 {
-                    using (var loading = new LoadingForm())
+
+                    if (AaDb.DbDoodadAlmighties.TryGetValue(tuple.Item1, out var z))
                     {
-                        loading.ShowInfo($"Adding {resultList.Count} Doodads");
-                        loading.Show();
-                        dgvDoodads.Hide();
-                        dgvDoodads.Rows.Clear();
-                        var c = 0;
-                        foreach (var tuple in resultList)
+                        var line = dgvDoodads.Rows.Add();
+                        var row = dgvDoodads.Rows[line];
+
+                        row.Cells[0].Value = z.Id.ToString();
+                        row.Cells[1].Value = z.NameLocalized;
+                        row.Cells[2].Value = z.MgmtSpawn.ToString();
+                        row.Cells[3].Value = z.GroupId.ToString();
+                        row.Cells[4].Value = z.Percent.ToString();
+                        row.Cells[5].Value = AaDb.GetFactionName(z.FactionId, true);
+                        row.Cells[6].Value = z.ModelKindId.ToString();
+                        row.Cells[7].Value = z.Model.ToString();
+                        row.Cells[8].Value = $"{tuple.Item2.X} , {tuple.Item2.Y} = ({tuple.Item2.Z})";
+
+                        c++;
+                        if ((c % 25) == 0)
                         {
-
-                            if (AaDb.DbDoodadAlmighties.TryGetValue(tuple.Item1, out var z))
-                            {
-                                var line = dgvDoodads.Rows.Add();
-                                var row = dgvDoodads.Rows[line];
-
-                                row.Cells[0].Value = z.Id.ToString();
-                                row.Cells[1].Value = z.NameLocalized;
-                                row.Cells[2].Value = z.MgmtSpawn.ToString();
-                                row.Cells[3].Value = z.GroupId.ToString();
-                                row.Cells[4].Value = z.Percent.ToString();
-                                row.Cells[5].Value = AaDb.GetFactionName(z.FactionId, true);
-                                row.Cells[6].Value = z.ModelKindId.ToString();
-                                row.Cells[7].Value = z.Model.ToString();
-                                row.Cells[8].Value = $"{tuple.Item2.X} , {tuple.Item2.Y} = ({tuple.Item2.Z})";
-
-                                c++;
-                                if ((c % 25) == 0)
-                                {
-                                    loading.ShowInfo($"Loading {c}/{resultList.Count} Doodads");
-                                }
-                            }
+                            loading.ShowInfo($"Loading {c}/{resultList.Count} Doodads");
                         }
-
-                        tcViewer.SelectedTab = tpDoodads;
-                        dgvDoodads.Show();
                     }
                 }
+
+                tcViewer.SelectedTab = tpDoodads;
+                dgvDoodads.Show();
+                */
             }
+
 
             map.FocusAll(true, false, false);
             map.BringToFront();

@@ -82,6 +82,7 @@
             tsmPath = new System.Windows.Forms.ToolStripMenuItem();
             tsmMap = new System.Windows.Forms.ToolStripMenuItem();
             tsmCopyToClipboard = new System.Windows.Forms.ToolStripMenuItem();
+            TSTBFilter = new System.Windows.Forms.ToolStripTextBox();
             statusBar.SuspendLayout();
             gbTools.SuspendLayout();
             gbGrid.SuspendLayout();
@@ -97,7 +98,7 @@
             statusBar.Location = new System.Drawing.Point(0, 507);
             statusBar.Name = "statusBar";
             statusBar.Padding = new System.Windows.Forms.Padding(1, 0, 16, 0);
-            statusBar.Size = new System.Drawing.Size(733, 24);
+            statusBar.Size = new System.Drawing.Size(795, 24);
             statusBar.TabIndex = 1;
             statusBar.Text = "statusStrip1";
             // 
@@ -166,7 +167,7 @@
             gbTools.Controls.Add(cbFocus);
             gbTools.Controls.Add(cbZoneBorders);
             gbTools.Dock = System.Windows.Forms.DockStyle.Right;
-            gbTools.Location = new System.Drawing.Point(605, 0);
+            gbTools.Location = new System.Drawing.Point(667, 0);
             gbTools.Margin = new System.Windows.Forms.Padding(4);
             gbTools.Name = "gbTools";
             gbTools.Padding = new System.Windows.Forms.Padding(4);
@@ -309,23 +310,23 @@
             cbDrawMainMap.Text = "Full map";
             cbDrawMainMap.UseVisualStyleBackColor = true;
             cbDrawMainMap.CheckedChanged += cbOptionsChanged;
-            //
+            // 
             // cbClipTerritory
-            //
+            // 
             cbClipTerritory.AutoSize = true;
             cbClipTerritory.Checked = true;
             cbClipTerritory.CheckState = System.Windows.Forms.CheckState.Checked;
             cbClipTerritory.Location = new System.Drawing.Point(7, 75);
             cbClipTerritory.Margin = new System.Windows.Forms.Padding(4);
             cbClipTerritory.Name = "cbClipTerritory";
-            cbClipTerritory.Size = new System.Drawing.Size(107, 19);
+            cbClipTerritory.Size = new System.Drawing.Size(106, 19);
             cbClipTerritory.TabIndex = 13;
             cbClipTerritory.Text = "Clip to territory";
             cbClipTerritory.UseVisualStyleBackColor = true;
             cbClipTerritory.CheckedChanged += cbOptionsChanged;
-            //
+            // 
             // cbFocus
-            //
+            // 
             cbFocus.AutoSize = true;
             cbFocus.Checked = true;
             cbFocus.CheckState = System.Windows.Forms.CheckState.Checked;
@@ -352,10 +353,10 @@
             // 
             // toolBar
             // 
-            toolBar.Items.AddRange(new System.Windows.Forms.ToolStripItem[] { TsbZoomIn, TsbZoomOut, TsbCenterMap, toolStripButton1, toolStripSeparator4, toolStripLabel3, tsbDrawWorld, tsbDrawContinent, tsbDrawZone, tsbDrawCity, toolStripLabel2, tsbShowPoI, tsbShowPath, tsbShowHousing, tsbShowSubzone, tsbShowQuestSphere, toolStripSeparator1, toolStripLabel1, tsbNamesPoI, tsbNamesPath, tsbNamesHousing, tsbNamesSubzone, tsbNamesQuestSphere, toolStripSeparator2 });
+            toolBar.Items.AddRange(new System.Windows.Forms.ToolStripItem[] { TsbZoomIn, TsbZoomOut, TsbCenterMap, toolStripButton1, toolStripSeparator4, toolStripLabel3, tsbDrawWorld, tsbDrawContinent, tsbDrawZone, tsbDrawCity, toolStripLabel2, tsbShowPoI, tsbShowPath, tsbShowHousing, tsbShowSubzone, tsbShowQuestSphere, toolStripSeparator1, toolStripLabel1, tsbNamesPoI, tsbNamesPath, tsbNamesHousing, tsbNamesSubzone, tsbNamesQuestSphere, toolStripSeparator2, TSTBFilter });
             toolBar.Location = new System.Drawing.Point(0, 0);
             toolBar.Name = "toolBar";
-            toolBar.Size = new System.Drawing.Size(605, 25);
+            toolBar.Size = new System.Drawing.Size(667, 25);
             toolBar.TabIndex = 3;
             toolBar.Text = "toolStrip1";
             // 
@@ -601,7 +602,7 @@
             pView.Location = new System.Drawing.Point(0, 0);
             pView.Margin = new System.Windows.Forms.Padding(4);
             pView.Name = "pView";
-            pView.Size = new System.Drawing.Size(605, 507);
+            pView.Size = new System.Drawing.Size(667, 507);
             pView.TabIndex = 0;
             pView.TabStop = false;
             pView.Click += pView_Click;
@@ -642,11 +643,17 @@
             tsmCopyToClipboard.Visible = false;
             tsmCopyToClipboard.Click += tsmCopyToClipboard_Click;
             // 
+            // TSTBFilter
+            // 
+            TSTBFilter.Name = "TSTBFilter";
+            TSTBFilter.Size = new System.Drawing.Size(100, 25);
+            TSTBFilter.TextChanged += TSTBFilter_TextChanged;
+            // 
             // MapViewForm
             // 
             AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
             AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            ClientSize = new System.Drawing.Size(733, 531);
+            ClientSize = new System.Drawing.Size(795, 531);
             Controls.Add(toolBar);
             Controls.Add(pView);
             Controls.Add(gbTools);
@@ -725,5 +732,6 @@
         private System.Windows.Forms.ToolStripSeparator TsbCenterMap;
         private System.Windows.Forms.ToolStripButton toolStripButton1;
         private System.Windows.Forms.ToolStripSeparator toolStripSeparator4;
+        private System.Windows.Forms.ToolStripTextBox TSTBFilter;
     }
 }
