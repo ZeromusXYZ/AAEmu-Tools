@@ -109,7 +109,10 @@ public partial class MainForm
                         t.SearchString = t.Name + " " + t.NameLocalized + " " + t.Desc + " " + t.DescLocalized;
                         t.SearchString = t.SearchString.ToLower();
 
-                        AaDb.DbTags.Add(t.Id, t);
+                        if (!AaDb.DbTags.TryAdd(t.Id, t))
+                        {
+                            // MessageBox.Show($"Duplicate or invalid entry in tags table {t.Id}");
+                        }
                     }
 
                     Cursor = Cursors.Default;
@@ -247,7 +250,10 @@ public partial class MainForm
         using var reader = new SQLiteWrapperReader(command.ExecuteReader());
         while (reader.Read())
         {
-            AaDb.DbIcons.Add(GetInt64(reader, "id"), GetString(reader, "filename"));
+            if (!AaDb.DbIcons.TryAdd(GetInt64(reader, "id"), GetString(reader, "filename")))
+            {
+                // MessageBox.Show($"Duplicate or invalid entry in icons table {GetInt64(reader, "id")}");
+            }
         }
     }
 
@@ -393,12 +399,14 @@ public partial class MainForm
     {
         if (AllTableNames.GetValueOrDefault("specialties") != SQLite.SQLiteFileName)
             return;
+        if (AllTableNames.GetValueOrDefault("specialty_npcs") != SQLite.SQLiteFileName)
+            return;
 
         var sourceZones = new List<long>();
 
         using (var connection = SQLite.CreateConnection())
         {
-            // Tag Names
+            // Speciality Info
             using (var command = connection.CreateCommand())
             {
                 command.CommandText = "SELECT * FROM specialties ORDER BY id ASC";
@@ -409,6 +417,7 @@ public partial class MainForm
                     Cursor = Cursors.WaitCursor;
                     var columnNames = reader.GetColumnNames();
                     var hasRatioProfitVendor = columnNames.Contains("ratio") && columnNames.Contains("profit") && columnNames.Contains("vendor_exist");
+                    // var usesVendorExists = columnNames.Contains("vendor_exist");
 
                     while (reader.Read())
                     {
@@ -426,7 +435,9 @@ public partial class MainForm
                         AaDb.DbSpecialities.Add(t.Id, t);
 
                         if (!sourceZones.Contains(t.RowZoneGroupId))
+                        {
                             sourceZones.Add(t.RowZoneGroupId);
+                        }
                     }
 
                     Cursor = Cursors.Default;
@@ -434,6 +445,39 @@ public partial class MainForm
                 }
             }
 
+            // Speciality Npcs
+            using (var command = connection.CreateCommand())
+            {
+                command.CommandText = "SELECT * FROM specialty_npcs";
+                command.Prepare();
+                using (var reader = new SQLiteWrapperReader(command.ExecuteReader()))
+                {
+                    Application.UseWaitCursor = true;
+                    Cursor = Cursors.WaitCursor;
+                    var columnNames = reader.GetColumnNames();
+                    var hasZone = columnNames.Contains("zone_group_id");
+                    var hasId = columnNames.Contains("id");
+                    var hasName = columnNames.Contains("name");
+                    var id = 0L;
+
+                    while (reader.Read())
+                    {
+                        id = hasId ? GetInt64(reader, "id") : id + 1;
+
+                        var t = new GameSpecialtyNpcs();
+                        t.Id = id;
+                        t.Name = hasName ? GetString(reader, "name") : string.Empty;
+                        t.NpcId = GetInt64(reader, "npc_id");
+                        t.SpecialityBundleId = GetInt64(reader, "specialty_bundle_id");
+                        t.ZoneGroupId = hasZone ? GetInt64(reader, "zone_group_id") : 0;
+
+                        AaDb.DbSpecialtyNpcs.Add(t.Id, t);
+                    }
+
+                    Cursor = Cursors.Default;
+                    Application.UseWaitCursor = false;
+                }
+            }
         }
 
         lbTradeSource.Sorted = true;
@@ -1772,12 +1816,14 @@ public partial class MainForm
     private void DoTradeSourceSelectedIndexChanged()
     {
         lbTradeDestination.Items.Clear();
+        lbSpecialtyNpcs.Items.Clear();
         if (!(lbTradeSource.SelectedItem is GameZoneGroups sourceZone))
             return;
 
+        var usesHasNpcForZone = AaDb.DbSpecialities.Values.Any(x => x.VendorExist);
         foreach (var z in AaDb.DbSpecialities)
         {
-            if ((z.Value.VendorExist) && (z.Value.RowZoneGroupId == sourceZone.Id))
+            if ((!usesHasNpcForZone || z.Value.VendorExist) && (z.Value.RowZoneGroupId == sourceZone.Id))
             {
                 if (AaDb.DbZoneGroups.TryGetValue(z.Value.ColZoneGroupId, out var destZone))
                     lbTradeDestination.Items.Add(destZone);
@@ -1794,6 +1840,7 @@ public partial class MainForm
             return;
 
         lTradeRoute.Text = @"-";
+        GameSpecialties lastSpeciality = null;
         foreach (var (id, z) in AaDb.DbSpecialities)
         {
             if ((z.VendorExist) && (z.RowZoneGroupId == sourceZone.Id) &&
@@ -1805,8 +1852,20 @@ public partial class MainForm
                 var value = (Math.Floor(z.Profit * (z.Ratio / 1000f)) / 10000f * (tbTradeRate.Value / 100f));
                 lTradeMultiplier.Text = value.ToString("F2");
             }
+        }
 
-
+        var hasZonesForNpcs = AaDb.DbSpecialtyNpcs.Values.Any(x => x.ZoneGroupId > 0);
+        lbSpecialtyNpcs.Items.Clear();
+        foreach (var (id, specialtyNpc) in AaDb.DbSpecialtyNpcs)
+        {
+            if (hasZonesForNpcs && specialtyNpc.ZoneGroupId != destZone.Id)
+                continue;
+            var npc = AaDb.DbNpcs.GetValueOrDefault(specialtyNpc.NpcId);
+            if (npc != null)
+            {
+                specialtyNpc.TargetNpc = npc;
+                lbSpecialtyNpcs.Items.Add(specialtyNpc);
+            }
         }
     }
 

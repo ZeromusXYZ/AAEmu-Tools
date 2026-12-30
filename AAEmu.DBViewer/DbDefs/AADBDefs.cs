@@ -384,6 +384,11 @@ public class GameNpc
     // Helpers
     public string NameLocalized = string.Empty;
     public string SearchString = string.Empty;
+
+    public override string ToString()
+    {
+        return $"{NameLocalized} ({Id})";
+    }
 }
 
 public class GameQuestMonsterGroups
@@ -938,6 +943,25 @@ public class GameSpecialties
     public long Ratio = 0;
     public long Profit = 0;
     public bool VendorExist = false;
+}
+
+public class GameSpecialtyNpcs
+{
+    public long Id = 0;
+    public string Name = string.Empty;
+    public long NpcId = 0;
+    public long SpecialityBundleId = 0;
+    // Later versions
+    public long ZoneGroupId = 0;
+    public GameNpc TargetNpc = null;
+    public override string ToString()
+    {
+        if (TargetNpc != null)
+        {
+            return TargetNpc.NameLocalized + " (" + TargetNpc.Id.ToString() + $") for Bundle: {SpecialityBundleId}";
+        }
+        return $"Npc: {NpcId} for Bundle: {SpecialityBundleId}";
+    }
 }
 
 public class GameLoot
@@ -1631,6 +1655,7 @@ internal static class AaDb
     public static Dictionary<long, GameNpcSpawnerNpc> DbNpcSpawnerNpcs = new();
     public static Dictionary<long, GameNpcSpawner> DbNpcSpawners = new();
     public static Dictionary<long, GameSpecialties> DbSpecialities = new();
+    public static Dictionary<long, GameSpecialtyNpcs> DbSpecialtyNpcs = new();
     public static Dictionary<long, GameLoot> DbLoots = new();
     public static Dictionary<long, GameLootGroup> DbLootGroups = new();
     public static Dictionary<long, GameLootPackDroppingNpc> DbLootPackDroppingNpc = new();
@@ -1737,6 +1762,7 @@ internal static class AaDb
         DbNpcSpawnerNpcs.Clear();
         DbNpcSpawners.Clear();
         DbSpecialities.Clear();
+        DbSpecialtyNpcs.Clear();
         DbLoots.Clear();
         DbLootGroups.Clear();
         DbLootPackDroppingNpc.Clear();

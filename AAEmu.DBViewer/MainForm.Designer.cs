@@ -30,9 +30,9 @@
         {
             components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(MainForm));
-            System.Windows.Forms.TreeNode treeNode2 = new System.Windows.Forms.TreeNode("NPC");
-            System.Windows.Forms.TreeNode treeNode3 = new System.Windows.Forms.TreeNode("Skill");
-            System.Windows.Forms.TreeNode treeNode4 = new System.Windows.Forms.TreeNode("Slave");
+            System.Windows.Forms.TreeNode treeNode1 = new System.Windows.Forms.TreeNode("NPC");
+            System.Windows.Forms.TreeNode treeNode2 = new System.Windows.Forms.TreeNode("Skill");
+            System.Windows.Forms.TreeNode treeNode3 = new System.Windows.Forms.TreeNode("Slave");
             lbTableNames = new System.Windows.Forms.ListBox();
             tcViewer = new System.Windows.Forms.TabControl();
             tpSettings = new System.Windows.Forms.TabPage();
@@ -76,26 +76,30 @@
             Column50 = new System.Windows.Forms.DataGridViewTextBoxColumn();
             tSearchLocalized = new System.Windows.Forms.TextBox();
             tpMap = new System.Windows.Forms.TabPage();
+            groupBox20 = new System.Windows.Forms.GroupBox();
+            btnFindAllQuestSpheres = new System.Windows.Forms.Button();
+            eQuestSignSphereSearch = new System.Windows.Forms.TextBox();
+            cbQuestSignSphereSearchShowAll = new System.Windows.Forms.CheckBox();
+            label130 = new System.Windows.Forms.Label();
+            btnShowEntityAreaShape = new System.Windows.Forms.Button();
+            btnFindAllHousing = new System.Windows.Forms.Button();
+            label129 = new System.Windows.Forms.Label();
+            btnFindAllSubzone = new System.Windows.Forms.Button();
+            label131 = new System.Windows.Forms.Label();
+            groupBox19 = new System.Windows.Forms.GroupBox();
+            btnFindAllTransferPaths = new System.Windows.Forms.Button();
+            label128 = new System.Windows.Forms.Label();
+            btnLoadCustomPaths = new System.Windows.Forms.Button();
+            label148 = new System.Windows.Forms.Label();
+            BtnLoadUntMovement = new System.Windows.Forms.Button();
+            tExportedObjFilter = new System.Windows.Forms.TextBox();
+            groupBox18 = new System.Windows.Forms.GroupBox();
+            btnLoadCustomAAEmuJson = new System.Windows.Forms.Button();
+            btnLoadAAEmuWater = new System.Windows.Forms.Button();
+            groupBox17 = new System.Windows.Forms.GroupBox();
+            BtnLoadDoodadsFromPak = new System.Windows.Forms.Button();
             cbLoadFromInstanceSelect = new System.Windows.Forms.ComboBox();
             BtnLoadNpcSpawnersFromPak = new System.Windows.Forms.Button();
-            BtnLoadDoodadsFromPak = new System.Windows.Forms.Button();
-            label148 = new System.Windows.Forms.Label();
-            tExportedObjFilter = new System.Windows.Forms.TextBox();
-            BtnLoadUntMovement = new System.Windows.Forms.Button();
-            btnLoadAAEmuWater = new System.Windows.Forms.Button();
-            btnShowEntityAreaShape = new System.Windows.Forms.Button();
-            btnLoadCustomAAEmuJson = new System.Windows.Forms.Button();
-            btnLoadCustomPaths = new System.Windows.Forms.Button();
-            label130 = new System.Windows.Forms.Label();
-            cbQuestSignSphereSearchShowAll = new System.Windows.Forms.CheckBox();
-            eQuestSignSphereSearch = new System.Windows.Forms.TextBox();
-            label129 = new System.Windows.Forms.Label();
-            label131 = new System.Windows.Forms.Label();
-            btnFindAllHousing = new System.Windows.Forms.Button();
-            btnFindAllSubzone = new System.Windows.Forms.Button();
-            label128 = new System.Windows.Forms.Label();
-            btnFindAllQuestSpheres = new System.Windows.Forms.Button();
-            btnFindAllTransferPaths = new System.Windows.Forms.Button();
             btnMap = new System.Windows.Forms.Button();
             tpV1 = new System.Windows.Forms.TabPage();
             btnExportDoodadSpawnData = new System.Windows.Forms.Button();
@@ -507,6 +511,7 @@
             label137 = new System.Windows.Forms.Label();
             tSearchTags = new System.Windows.Forms.TextBox();
             tpTrade = new System.Windows.Forms.TabPage();
+            lbSpecialtyNpcs = new System.Windows.Forms.ListBox();
             lTradeRate = new System.Windows.Forms.Label();
             tbTradeRate = new System.Windows.Forms.TrackBar();
             label152 = new System.Windows.Forms.Label();
@@ -693,10 +698,7 @@
             openFileDialog4 = new System.Windows.Forms.OpenFileDialog();
             ofdLoadUnitMovementDialog = new System.Windows.Forms.OpenFileDialog();
             openFolderDlg = new System.Windows.Forms.FolderBrowserDialog();
-            groupBox17 = new System.Windows.Forms.GroupBox();
-            groupBox18 = new System.Windows.Forms.GroupBox();
-            groupBox19 = new System.Windows.Forms.GroupBox();
-            groupBox20 = new System.Windows.Forms.GroupBox();
+            label154 = new System.Windows.Forms.Label();
             tcViewer.SuspendLayout();
             tpSettings.SuspendLayout();
             tpTables.SuspendLayout();
@@ -706,6 +708,10 @@
             tpLocalizer.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dgvLocalized).BeginInit();
             tpMap.SuspendLayout();
+            groupBox20.SuspendLayout();
+            groupBox19.SuspendLayout();
+            groupBox18.SuspendLayout();
+            groupBox17.SuspendLayout();
             tpV1.SuspendLayout();
             tpAchievements.SuspendLayout();
             tpBuffs.SuspendLayout();
@@ -789,10 +795,6 @@
             ((System.ComponentModel.ISupportInitialize)dgvContentConfig).BeginInit();
             MM.SuspendLayout();
             TBMain.SuspendLayout();
-            groupBox17.SuspendLayout();
-            groupBox18.SuspendLayout();
-            groupBox19.SuspendLayout();
-            groupBox20.SuspendLayout();
             SuspendLayout();
             // 
             // lbTableNames
@@ -1294,6 +1296,249 @@
             tpMap.Text = "Map";
             tpMap.UseVisualStyleBackColor = true;
             // 
+            // groupBox20
+            // 
+            groupBox20.Controls.Add(btnFindAllQuestSpheres);
+            groupBox20.Controls.Add(eQuestSignSphereSearch);
+            groupBox20.Controls.Add(cbQuestSignSphereSearchShowAll);
+            groupBox20.Controls.Add(label130);
+            groupBox20.Controls.Add(btnShowEntityAreaShape);
+            groupBox20.Controls.Add(btnFindAllHousing);
+            groupBox20.Controls.Add(label129);
+            groupBox20.Controls.Add(btnFindAllSubzone);
+            groupBox20.Controls.Add(label131);
+            groupBox20.Location = new System.Drawing.Point(12, 206);
+            groupBox20.Name = "groupBox20";
+            groupBox20.Size = new System.Drawing.Size(652, 157);
+            groupBox20.TabIndex = 61;
+            groupBox20.TabStop = false;
+            groupBox20.Text = "Areas";
+            // 
+            // btnFindAllQuestSpheres
+            // 
+            btnFindAllQuestSpheres.Location = new System.Drawing.Point(7, 23);
+            btnFindAllQuestSpheres.Margin = new System.Windows.Forms.Padding(4);
+            btnFindAllQuestSpheres.Name = "btnFindAllQuestSpheres";
+            btnFindAllQuestSpheres.Size = new System.Drawing.Size(196, 26);
+            btnFindAllQuestSpheres.TabIndex = 40;
+            btnFindAllQuestSpheres.Text = "Show All Quest Spheres";
+            btnFindAllQuestSpheres.UseVisualStyleBackColor = true;
+            btnFindAllQuestSpheres.Click += BtnFindAllQuestSpheres_Click;
+            // 
+            // eQuestSignSphereSearch
+            // 
+            eQuestSignSphereSearch.Location = new System.Drawing.Point(272, 26);
+            eQuestSignSphereSearch.Margin = new System.Windows.Forms.Padding(4);
+            eQuestSignSphereSearch.Name = "eQuestSignSphereSearch";
+            eQuestSignSphereSearch.Size = new System.Drawing.Size(199, 23);
+            eQuestSignSphereSearch.TabIndex = 45;
+            // 
+            // cbQuestSignSphereSearchShowAll
+            // 
+            cbQuestSignSphereSearchShowAll.AutoSize = true;
+            cbQuestSignSphereSearchShowAll.Location = new System.Drawing.Point(479, 28);
+            cbQuestSignSphereSearchShowAll.Margin = new System.Windows.Forms.Padding(4);
+            cbQuestSignSphereSearchShowAll.Name = "cbQuestSignSphereSearchShowAll";
+            cbQuestSignSphereSearchShowAll.Size = new System.Drawing.Size(116, 19);
+            cbQuestSignSphereSearchShowAll.TabIndex = 46;
+            cbQuestSignSphereSearchShowAll.Text = "Also show others";
+            cbQuestSignSphereSearchShowAll.UseVisualStyleBackColor = true;
+            // 
+            // label130
+            // 
+            label130.AutoSize = true;
+            label130.Location = new System.Drawing.Point(211, 29);
+            label130.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            label130.Name = "label130";
+            label130.Size = new System.Drawing.Size(52, 15);
+            label130.TabIndex = 47;
+            label130.Text = "Filter by:";
+            // 
+            // btnShowEntityAreaShape
+            // 
+            btnShowEntityAreaShape.Location = new System.Drawing.Point(7, 118);
+            btnShowEntityAreaShape.Margin = new System.Windows.Forms.Padding(4);
+            btnShowEntityAreaShape.Name = "btnShowEntityAreaShape";
+            btnShowEntityAreaShape.Size = new System.Drawing.Size(196, 26);
+            btnShowEntityAreaShape.TabIndex = 50;
+            btnShowEntityAreaShape.Text = "Show All Entity AreaShape";
+            btnShowEntityAreaShape.UseVisualStyleBackColor = true;
+            btnShowEntityAreaShape.Click += BtnShowEntityAreaShape_Click;
+            // 
+            // btnFindAllHousing
+            // 
+            btnFindAllHousing.Location = new System.Drawing.Point(7, 57);
+            btnFindAllHousing.Margin = new System.Windows.Forms.Padding(4);
+            btnFindAllHousing.Name = "btnFindAllHousing";
+            btnFindAllHousing.Size = new System.Drawing.Size(196, 26);
+            btnFindAllHousing.TabIndex = 43;
+            btnFindAllHousing.Text = "Show All Housing";
+            btnFindAllHousing.UseVisualStyleBackColor = true;
+            btnFindAllHousing.Click += BtnFindAllHousing_Click;
+            // 
+            // label129
+            // 
+            label129.AutoSize = true;
+            label129.Location = new System.Drawing.Point(211, 63);
+            label129.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            label129.Name = "label129";
+            label129.Size = new System.Drawing.Size(117, 15);
+            label129.TabIndex = 44;
+            label129.Text = "Shows housing areas";
+            // 
+            // btnFindAllSubzone
+            // 
+            btnFindAllSubzone.Location = new System.Drawing.Point(7, 81);
+            btnFindAllSubzone.Margin = new System.Windows.Forms.Padding(4);
+            btnFindAllSubzone.Name = "btnFindAllSubzone";
+            btnFindAllSubzone.Size = new System.Drawing.Size(196, 26);
+            btnFindAllSubzone.TabIndex = 50;
+            btnFindAllSubzone.Text = "Show All Subzone";
+            btnFindAllSubzone.UseVisualStyleBackColor = true;
+            btnFindAllSubzone.Click += BtnFindAllSubZone_Click;
+            // 
+            // label131
+            // 
+            label131.AutoSize = true;
+            label131.Location = new System.Drawing.Point(211, 87);
+            label131.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            label131.Name = "label131";
+            label131.Size = new System.Drawing.Size(118, 15);
+            label131.TabIndex = 44;
+            label131.Text = "Shows subzone areas";
+            // 
+            // groupBox19
+            // 
+            groupBox19.Controls.Add(btnFindAllTransferPaths);
+            groupBox19.Controls.Add(label128);
+            groupBox19.Controls.Add(btnLoadCustomPaths);
+            groupBox19.Controls.Add(label148);
+            groupBox19.Controls.Add(BtnLoadUntMovement);
+            groupBox19.Controls.Add(tExportedObjFilter);
+            groupBox19.Location = new System.Drawing.Point(9, 40);
+            groupBox19.Name = "groupBox19";
+            groupBox19.Size = new System.Drawing.Size(655, 95);
+            groupBox19.TabIndex = 60;
+            groupBox19.TabStop = false;
+            groupBox19.Text = "Paths";
+            // 
+            // btnFindAllTransferPaths
+            // 
+            btnFindAllTransferPaths.Location = new System.Drawing.Point(7, 23);
+            btnFindAllTransferPaths.Margin = new System.Windows.Forms.Padding(4);
+            btnFindAllTransferPaths.Name = "btnFindAllTransferPaths";
+            btnFindAllTransferPaths.Size = new System.Drawing.Size(173, 26);
+            btnFindAllTransferPaths.TabIndex = 39;
+            btnFindAllTransferPaths.Text = "Show All Transfer Paths";
+            btnFindAllTransferPaths.UseVisualStyleBackColor = true;
+            btnFindAllTransferPaths.Click += BtnFindAllTransferPaths_Click;
+            // 
+            // label128
+            // 
+            label128.AutoSize = true;
+            label128.Location = new System.Drawing.Point(188, 29);
+            label128.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            label128.Name = "label128";
+            label128.Size = new System.Drawing.Size(283, 15);
+            label128.TabIndex = 42;
+            label128.Text = "Routes of Airships, Carriage and other fixed pathings";
+            // 
+            // btnLoadCustomPaths
+            // 
+            btnLoadCustomPaths.Location = new System.Drawing.Point(7, 57);
+            btnLoadCustomPaths.Margin = new System.Windows.Forms.Padding(4);
+            btnLoadCustomPaths.Name = "btnLoadCustomPaths";
+            btnLoadCustomPaths.Size = new System.Drawing.Size(173, 26);
+            btnLoadCustomPaths.TabIndex = 48;
+            btnLoadCustomPaths.Text = "Load custom entity path";
+            btnLoadCustomPaths.UseVisualStyleBackColor = true;
+            btnLoadCustomPaths.Click += BtnLoadCustomPaths_Click;
+            // 
+            // label148
+            // 
+            label148.AutoSize = true;
+            label148.Location = new System.Drawing.Point(414, 63);
+            label148.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            label148.Name = "label148";
+            label148.Size = new System.Drawing.Size(52, 15);
+            label148.TabIndex = 54;
+            label148.Text = "Filter by:";
+            // 
+            // BtnLoadUntMovement
+            // 
+            BtnLoadUntMovement.Location = new System.Drawing.Point(188, 57);
+            BtnLoadUntMovement.Margin = new System.Windows.Forms.Padding(4);
+            BtnLoadUntMovement.Name = "BtnLoadUntMovement";
+            BtnLoadUntMovement.Size = new System.Drawing.Size(218, 26);
+            BtnLoadUntMovement.TabIndex = 52;
+            BtnLoadUntMovement.Text = "Load exported unit movement";
+            BtnLoadUntMovement.UseVisualStyleBackColor = true;
+            BtnLoadUntMovement.Click += BtnLoadUntMovement_Click;
+            // 
+            // tExportedObjFilter
+            // 
+            tExportedObjFilter.Location = new System.Drawing.Point(468, 60);
+            tExportedObjFilter.Margin = new System.Windows.Forms.Padding(4);
+            tExportedObjFilter.Name = "tExportedObjFilter";
+            tExportedObjFilter.Size = new System.Drawing.Size(180, 23);
+            tExportedObjFilter.TabIndex = 53;
+            // 
+            // groupBox18
+            // 
+            groupBox18.Controls.Add(btnLoadCustomAAEmuJson);
+            groupBox18.Controls.Add(btnLoadAAEmuWater);
+            groupBox18.Location = new System.Drawing.Point(12, 369);
+            groupBox18.Name = "groupBox18";
+            groupBox18.Size = new System.Drawing.Size(652, 64);
+            groupBox18.TabIndex = 59;
+            groupBox18.TabStop = false;
+            groupBox18.Text = "Load AAEmu data";
+            // 
+            // btnLoadCustomAAEmuJson
+            // 
+            btnLoadCustomAAEmuJson.Location = new System.Drawing.Point(7, 23);
+            btnLoadCustomAAEmuJson.Margin = new System.Windows.Forms.Padding(4);
+            btnLoadCustomAAEmuJson.Name = "btnLoadCustomAAEmuJson";
+            btnLoadCustomAAEmuJson.Size = new System.Drawing.Size(268, 26);
+            btnLoadCustomAAEmuJson.TabIndex = 49;
+            btnLoadCustomAAEmuJson.Text = "Load custom AAEmu json entity data";
+            btnLoadCustomAAEmuJson.UseVisualStyleBackColor = true;
+            btnLoadCustomAAEmuJson.Click += BtnLoadCustomAAEmuJson_Click;
+            // 
+            // btnLoadAAEmuWater
+            // 
+            btnLoadAAEmuWater.Location = new System.Drawing.Point(283, 23);
+            btnLoadAAEmuWater.Margin = new System.Windows.Forms.Padding(4);
+            btnLoadAAEmuWater.Name = "btnLoadAAEmuWater";
+            btnLoadAAEmuWater.Size = new System.Drawing.Size(268, 26);
+            btnLoadAAEmuWater.TabIndex = 51;
+            btnLoadAAEmuWater.Text = "Load AAEmu json water data";
+            btnLoadAAEmuWater.UseVisualStyleBackColor = true;
+            btnLoadAAEmuWater.Click += BtnLoadAAEmuWater_Click;
+            // 
+            // groupBox17
+            // 
+            groupBox17.Controls.Add(BtnLoadDoodadsFromPak);
+            groupBox17.Controls.Add(cbLoadFromInstanceSelect);
+            groupBox17.Controls.Add(BtnLoadNpcSpawnersFromPak);
+            groupBox17.Location = new System.Drawing.Point(9, 141);
+            groupBox17.Name = "groupBox17";
+            groupBox17.Size = new System.Drawing.Size(655, 57);
+            groupBox17.TabIndex = 58;
+            groupBox17.TabStop = false;
+            groupBox17.Text = "Load from game_pak design data";
+            // 
+            // BtnLoadDoodadsFromPak
+            // 
+            BtnLoadDoodadsFromPak.Location = new System.Drawing.Point(210, 20);
+            BtnLoadDoodadsFromPak.Margin = new System.Windows.Forms.Padding(4);
+            BtnLoadDoodadsFromPak.Name = "BtnLoadDoodadsFromPak";
+            BtnLoadDoodadsFromPak.Size = new System.Drawing.Size(137, 26);
+            BtnLoadDoodadsFromPak.TabIndex = 55;
+            BtnLoadDoodadsFromPak.Text = "Load Doodads";
+            BtnLoadDoodadsFromPak.UseVisualStyleBackColor = true;
+            BtnLoadDoodadsFromPak.Click += BtnLoadDoodadsFromPak_Click;
+            // 
             // cbLoadFromInstanceSelect
             // 
             cbLoadFromInstanceSelect.DropDownHeight = 240;
@@ -1318,193 +1563,6 @@
             BtnLoadNpcSpawnersFromPak.Text = "Load NPC Spawners";
             BtnLoadNpcSpawnersFromPak.UseVisualStyleBackColor = true;
             BtnLoadNpcSpawnersFromPak.Click += BtnLoadNpcSpawnersFromPak_Click;
-            // 
-            // BtnLoadDoodadsFromPak
-            // 
-            BtnLoadDoodadsFromPak.Location = new System.Drawing.Point(210, 20);
-            BtnLoadDoodadsFromPak.Margin = new System.Windows.Forms.Padding(4);
-            BtnLoadDoodadsFromPak.Name = "BtnLoadDoodadsFromPak";
-            BtnLoadDoodadsFromPak.Size = new System.Drawing.Size(137, 26);
-            BtnLoadDoodadsFromPak.TabIndex = 55;
-            BtnLoadDoodadsFromPak.Text = "Load Doodads";
-            BtnLoadDoodadsFromPak.UseVisualStyleBackColor = true;
-            BtnLoadDoodadsFromPak.Click += BtnLoadDoodadsFromPak_Click;
-            // 
-            // label148
-            // 
-            label148.AutoSize = true;
-            label148.Location = new System.Drawing.Point(414, 63);
-            label148.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-            label148.Name = "label148";
-            label148.Size = new System.Drawing.Size(52, 15);
-            label148.TabIndex = 54;
-            label148.Text = "Filter by:";
-            // 
-            // tExportedObjFilter
-            // 
-            tExportedObjFilter.Location = new System.Drawing.Point(468, 60);
-            tExportedObjFilter.Margin = new System.Windows.Forms.Padding(4);
-            tExportedObjFilter.Name = "tExportedObjFilter";
-            tExportedObjFilter.Size = new System.Drawing.Size(180, 23);
-            tExportedObjFilter.TabIndex = 53;
-            // 
-            // BtnLoadUntMovement
-            // 
-            BtnLoadUntMovement.Location = new System.Drawing.Point(188, 57);
-            BtnLoadUntMovement.Margin = new System.Windows.Forms.Padding(4);
-            BtnLoadUntMovement.Name = "BtnLoadUntMovement";
-            BtnLoadUntMovement.Size = new System.Drawing.Size(218, 26);
-            BtnLoadUntMovement.TabIndex = 52;
-            BtnLoadUntMovement.Text = "Load exported unit movement";
-            BtnLoadUntMovement.UseVisualStyleBackColor = true;
-            BtnLoadUntMovement.Click += BtnLoadUntMovement_Click;
-            // 
-            // btnLoadAAEmuWater
-            // 
-            btnLoadAAEmuWater.Location = new System.Drawing.Point(283, 23);
-            btnLoadAAEmuWater.Margin = new System.Windows.Forms.Padding(4);
-            btnLoadAAEmuWater.Name = "btnLoadAAEmuWater";
-            btnLoadAAEmuWater.Size = new System.Drawing.Size(268, 26);
-            btnLoadAAEmuWater.TabIndex = 51;
-            btnLoadAAEmuWater.Text = "Load AAEmu json water data";
-            btnLoadAAEmuWater.UseVisualStyleBackColor = true;
-            btnLoadAAEmuWater.Click += BtnLoadAAEmuWater_Click;
-            // 
-            // btnShowEntityAreaShape
-            // 
-            btnShowEntityAreaShape.Location = new System.Drawing.Point(7, 118);
-            btnShowEntityAreaShape.Margin = new System.Windows.Forms.Padding(4);
-            btnShowEntityAreaShape.Name = "btnShowEntityAreaShape";
-            btnShowEntityAreaShape.Size = new System.Drawing.Size(196, 26);
-            btnShowEntityAreaShape.TabIndex = 50;
-            btnShowEntityAreaShape.Text = "Show All Entity AreaShape";
-            btnShowEntityAreaShape.UseVisualStyleBackColor = true;
-            btnShowEntityAreaShape.Click += BtnShowEntityAreaShape_Click;
-            // 
-            // btnLoadCustomAAEmuJson
-            // 
-            btnLoadCustomAAEmuJson.Location = new System.Drawing.Point(7, 23);
-            btnLoadCustomAAEmuJson.Margin = new System.Windows.Forms.Padding(4);
-            btnLoadCustomAAEmuJson.Name = "btnLoadCustomAAEmuJson";
-            btnLoadCustomAAEmuJson.Size = new System.Drawing.Size(268, 26);
-            btnLoadCustomAAEmuJson.TabIndex = 49;
-            btnLoadCustomAAEmuJson.Text = "Load custom AAEmu json entity data";
-            btnLoadCustomAAEmuJson.UseVisualStyleBackColor = true;
-            btnLoadCustomAAEmuJson.Click += BtnLoadCustomAAEmuJson_Click;
-            // 
-            // btnLoadCustomPaths
-            // 
-            btnLoadCustomPaths.Location = new System.Drawing.Point(7, 57);
-            btnLoadCustomPaths.Margin = new System.Windows.Forms.Padding(4);
-            btnLoadCustomPaths.Name = "btnLoadCustomPaths";
-            btnLoadCustomPaths.Size = new System.Drawing.Size(173, 26);
-            btnLoadCustomPaths.TabIndex = 48;
-            btnLoadCustomPaths.Text = "Load custom entity path";
-            btnLoadCustomPaths.UseVisualStyleBackColor = true;
-            btnLoadCustomPaths.Click += BtnLoadCustomPaths_Click;
-            // 
-            // label130
-            // 
-            label130.AutoSize = true;
-            label130.Location = new System.Drawing.Point(211, 29);
-            label130.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-            label130.Name = "label130";
-            label130.Size = new System.Drawing.Size(52, 15);
-            label130.TabIndex = 47;
-            label130.Text = "Filter by:";
-            // 
-            // cbQuestSignSphereSearchShowAll
-            // 
-            cbQuestSignSphereSearchShowAll.AutoSize = true;
-            cbQuestSignSphereSearchShowAll.Location = new System.Drawing.Point(479, 28);
-            cbQuestSignSphereSearchShowAll.Margin = new System.Windows.Forms.Padding(4);
-            cbQuestSignSphereSearchShowAll.Name = "cbQuestSignSphereSearchShowAll";
-            cbQuestSignSphereSearchShowAll.Size = new System.Drawing.Size(116, 19);
-            cbQuestSignSphereSearchShowAll.TabIndex = 46;
-            cbQuestSignSphereSearchShowAll.Text = "Also show others";
-            cbQuestSignSphereSearchShowAll.UseVisualStyleBackColor = true;
-            // 
-            // eQuestSignSphereSearch
-            // 
-            eQuestSignSphereSearch.Location = new System.Drawing.Point(272, 26);
-            eQuestSignSphereSearch.Margin = new System.Windows.Forms.Padding(4);
-            eQuestSignSphereSearch.Name = "eQuestSignSphereSearch";
-            eQuestSignSphereSearch.Size = new System.Drawing.Size(199, 23);
-            eQuestSignSphereSearch.TabIndex = 45;
-            // 
-            // label129
-            // 
-            label129.AutoSize = true;
-            label129.Location = new System.Drawing.Point(211, 63);
-            label129.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-            label129.Name = "label129";
-            label129.Size = new System.Drawing.Size(117, 15);
-            label129.TabIndex = 44;
-            label129.Text = "Shows housing areas";
-            // 
-            // label131
-            // 
-            label131.AutoSize = true;
-            label131.Location = new System.Drawing.Point(211, 87);
-            label131.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-            label131.Name = "label131";
-            label131.Size = new System.Drawing.Size(118, 15);
-            label131.TabIndex = 44;
-            label131.Text = "Shows subzone areas";
-            // 
-            // btnFindAllHousing
-            // 
-            btnFindAllHousing.Location = new System.Drawing.Point(7, 57);
-            btnFindAllHousing.Margin = new System.Windows.Forms.Padding(4);
-            btnFindAllHousing.Name = "btnFindAllHousing";
-            btnFindAllHousing.Size = new System.Drawing.Size(196, 26);
-            btnFindAllHousing.TabIndex = 43;
-            btnFindAllHousing.Text = "Show All Housing";
-            btnFindAllHousing.UseVisualStyleBackColor = true;
-            btnFindAllHousing.Click += BtnFindAllHousing_Click;
-            // 
-            // btnFindAllSubzone
-            // 
-            btnFindAllSubzone.Location = new System.Drawing.Point(7, 81);
-            btnFindAllSubzone.Margin = new System.Windows.Forms.Padding(4);
-            btnFindAllSubzone.Name = "btnFindAllSubzone";
-            btnFindAllSubzone.Size = new System.Drawing.Size(196, 26);
-            btnFindAllSubzone.TabIndex = 50;
-            btnFindAllSubzone.Text = "Show All Subzone";
-            btnFindAllSubzone.UseVisualStyleBackColor = true;
-            btnFindAllSubzone.Click += BtnFindAllSubZone_Click;
-            // 
-            // label128
-            // 
-            label128.AutoSize = true;
-            label128.Location = new System.Drawing.Point(188, 29);
-            label128.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-            label128.Name = "label128";
-            label128.Size = new System.Drawing.Size(283, 15);
-            label128.TabIndex = 42;
-            label128.Text = "Routes of Airships, Carriage and other fixed pathings";
-            // 
-            // btnFindAllQuestSpheres
-            // 
-            btnFindAllQuestSpheres.Location = new System.Drawing.Point(7, 23);
-            btnFindAllQuestSpheres.Margin = new System.Windows.Forms.Padding(4);
-            btnFindAllQuestSpheres.Name = "btnFindAllQuestSpheres";
-            btnFindAllQuestSpheres.Size = new System.Drawing.Size(196, 26);
-            btnFindAllQuestSpheres.TabIndex = 40;
-            btnFindAllQuestSpheres.Text = "Show All Quest Spheres";
-            btnFindAllQuestSpheres.UseVisualStyleBackColor = true;
-            btnFindAllQuestSpheres.Click += BtnFindAllQuestSpheres_Click;
-            // 
-            // btnFindAllTransferPaths
-            // 
-            btnFindAllTransferPaths.Location = new System.Drawing.Point(7, 23);
-            btnFindAllTransferPaths.Margin = new System.Windows.Forms.Padding(4);
-            btnFindAllTransferPaths.Name = "btnFindAllTransferPaths";
-            btnFindAllTransferPaths.Size = new System.Drawing.Size(173, 26);
-            btnFindAllTransferPaths.TabIndex = 39;
-            btnFindAllTransferPaths.Text = "Show All Transfer Paths";
-            btnFindAllTransferPaths.UseVisualStyleBackColor = true;
-            btnFindAllTransferPaths.Click += BtnFindAllTransferPaths_Click;
             // 
             // btnMap
             // 
@@ -1725,7 +1783,7 @@
             splitContainer2.Panel2.Controls.Add(label97);
             splitContainer2.Panel2.Controls.Add(flpBuff);
             splitContainer2.Size = new System.Drawing.Size(686, 305);
-            splitContainer2.SplitterDistance = 318;
+            splitContainer2.SplitterDistance = 316;
             splitContainer2.SplitterWidth = 5;
             splitContainer2.TabIndex = 21;
             // 
@@ -1733,7 +1791,7 @@
             // 
             cbBuffsHideEmpty.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
             cbBuffsHideEmpty.AutoSize = true;
-            cbBuffsHideEmpty.Location = new System.Drawing.Point(226, 5);
+            cbBuffsHideEmpty.Location = new System.Drawing.Point(224, 5);
             cbBuffsHideEmpty.Margin = new System.Windows.Forms.Padding(4);
             cbBuffsHideEmpty.Name = "cbBuffsHideEmpty";
             cbBuffsHideEmpty.Size = new System.Drawing.Size(88, 19);
@@ -1765,7 +1823,7 @@
             tvBuffTriggers.Margin = new System.Windows.Forms.Padding(4);
             tvBuffTriggers.Name = "tvBuffTriggers";
             tvBuffTriggers.SelectedImageIndex = 0;
-            tvBuffTriggers.Size = new System.Drawing.Size(310, 276);
+            tvBuffTriggers.Size = new System.Drawing.Size(308, 276);
             tvBuffTriggers.TabIndex = 20;
             tvBuffTriggers.DoubleClick += TvBuffTriggers_DoubleClick;
             // 
@@ -4637,9 +4695,9 @@
             tvNPCInfo.Location = new System.Drawing.Point(8, 38);
             tvNPCInfo.Margin = new System.Windows.Forms.Padding(4);
             tvNPCInfo.Name = "tvNPCInfo";
-            treeNode2.Name = "SkillNode";
-            treeNode2.Text = "NPC";
-            tvNPCInfo.Nodes.AddRange(new System.Windows.Forms.TreeNode[] { treeNode2 });
+            treeNode1.Name = "SkillNode";
+            treeNode1.Text = "NPC";
+            tvNPCInfo.Nodes.AddRange(new System.Windows.Forms.TreeNode[] { treeNode1 });
             tvNPCInfo.SelectedImageIndex = 0;
             tvNPCInfo.Size = new System.Drawing.Size(430, 329);
             tvNPCInfo.TabIndex = 31;
@@ -4994,7 +5052,7 @@
             // 
             btnQuestFindRelatedOnMap.Anchor = System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right;
             btnQuestFindRelatedOnMap.ForeColor = System.Drawing.Color.Black;
-            btnQuestFindRelatedOnMap.Location = new System.Drawing.Point(469, 479);
+            btnQuestFindRelatedOnMap.Location = new System.Drawing.Point(467, 479);
             btnQuestFindRelatedOnMap.Margin = new System.Windows.Forms.Padding(4);
             btnQuestFindRelatedOnMap.Name = "btnQuestFindRelatedOnMap";
             btnQuestFindRelatedOnMap.Size = new System.Drawing.Size(231, 25);
@@ -5027,7 +5085,7 @@
             tvQuestWorkflow.Location = new System.Drawing.Point(4, 6);
             tvQuestWorkflow.Margin = new System.Windows.Forms.Padding(4);
             tvQuestWorkflow.Name = "tvQuestWorkflow";
-            tvQuestWorkflow.Size = new System.Drawing.Size(696, 465);
+            tvQuestWorkflow.Size = new System.Drawing.Size(694, 465);
             tvQuestWorkflow.TabIndex = 0;
             tvQuestWorkflow.DoubleClick += TvQuestWorkflow_DoubleClick;
             // 
@@ -5855,9 +5913,9 @@
             tvSkill.Location = new System.Drawing.Point(7, 7);
             tvSkill.Margin = new System.Windows.Forms.Padding(4);
             tvSkill.Name = "tvSkill";
-            treeNode3.Name = "SkillNode";
-            treeNode3.Text = "Skill";
-            tvSkill.Nodes.AddRange(new System.Windows.Forms.TreeNode[] { treeNode3 });
+            treeNode2.Name = "SkillNode";
+            treeNode2.Text = "Skill";
+            tvSkill.Nodes.AddRange(new System.Windows.Forms.TreeNode[] { treeNode2 });
             tvSkill.SelectedImageIndex = 0;
             tvSkill.Size = new System.Drawing.Size(575, 306);
             tvSkill.TabIndex = 0;
@@ -6110,6 +6168,8 @@
             // 
             // tpTrade
             // 
+            tpTrade.Controls.Add(label154);
+            tpTrade.Controls.Add(lbSpecialtyNpcs);
             tpTrade.Controls.Add(lTradeRate);
             tpTrade.Controls.Add(tbTradeRate);
             tpTrade.Controls.Add(label152);
@@ -6132,6 +6192,15 @@
             tpTrade.TabIndex = 14;
             tpTrade.Text = "Trades";
             tpTrade.UseVisualStyleBackColor = true;
+            // 
+            // lbSpecialtyNpcs
+            // 
+            lbSpecialtyNpcs.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left;
+            lbSpecialtyNpcs.FormattingEnabled = true;
+            lbSpecialtyNpcs.Location = new System.Drawing.Point(513, 231);
+            lbSpecialtyNpcs.Name = "lbSpecialtyNpcs";
+            lbSpecialtyNpcs.Size = new System.Drawing.Size(297, 304);
+            lbSpecialtyNpcs.TabIndex = 14;
             // 
             // lTradeRate
             // 
@@ -6323,9 +6392,9 @@
             tvSlaveInfo.Location = new System.Drawing.Point(8, 54);
             tvSlaveInfo.Margin = new System.Windows.Forms.Padding(4);
             tvSlaveInfo.Name = "tvSlaveInfo";
-            treeNode4.Name = "SkillNode";
-            treeNode4.Text = "Slave";
-            tvSlaveInfo.Nodes.AddRange(new System.Windows.Forms.TreeNode[] { treeNode4 });
+            treeNode3.Name = "SkillNode";
+            treeNode3.Text = "Slave";
+            tvSlaveInfo.Nodes.AddRange(new System.Windows.Forms.TreeNode[] { treeNode3 });
             tvSlaveInfo.SelectedImageIndex = 0;
             tvSlaveInfo.Size = new System.Drawing.Size(368, 466);
             tvSlaveInfo.TabIndex = 32;
@@ -7948,61 +8017,14 @@
             openFolderDlg.RootFolder = System.Environment.SpecialFolder.MyComputer;
             openFolderDlg.ShowNewFolderButton = false;
             // 
-            // groupBox17
+            // label154
             // 
-            groupBox17.Controls.Add(BtnLoadDoodadsFromPak);
-            groupBox17.Controls.Add(cbLoadFromInstanceSelect);
-            groupBox17.Controls.Add(BtnLoadNpcSpawnersFromPak);
-            groupBox17.Location = new System.Drawing.Point(9, 141);
-            groupBox17.Name = "groupBox17";
-            groupBox17.Size = new System.Drawing.Size(655, 57);
-            groupBox17.TabIndex = 58;
-            groupBox17.TabStop = false;
-            groupBox17.Text = "Load from game_pak design data";
-            // 
-            // groupBox18
-            // 
-            groupBox18.Controls.Add(btnLoadCustomAAEmuJson);
-            groupBox18.Controls.Add(btnLoadAAEmuWater);
-            groupBox18.Location = new System.Drawing.Point(12, 369);
-            groupBox18.Name = "groupBox18";
-            groupBox18.Size = new System.Drawing.Size(652, 64);
-            groupBox18.TabIndex = 59;
-            groupBox18.TabStop = false;
-            groupBox18.Text = "Load AAEmu data";
-            // 
-            // groupBox19
-            // 
-            groupBox19.Controls.Add(btnFindAllTransferPaths);
-            groupBox19.Controls.Add(label128);
-            groupBox19.Controls.Add(btnLoadCustomPaths);
-            groupBox19.Controls.Add(label148);
-            groupBox19.Controls.Add(BtnLoadUntMovement);
-            groupBox19.Controls.Add(tExportedObjFilter);
-            groupBox19.Location = new System.Drawing.Point(9, 40);
-            groupBox19.Name = "groupBox19";
-            groupBox19.Size = new System.Drawing.Size(655, 95);
-            groupBox19.TabIndex = 60;
-            groupBox19.TabStop = false;
-            groupBox19.Text = "Paths";
-            // 
-            // groupBox20
-            // 
-            groupBox20.Controls.Add(btnFindAllQuestSpheres);
-            groupBox20.Controls.Add(eQuestSignSphereSearch);
-            groupBox20.Controls.Add(cbQuestSignSphereSearchShowAll);
-            groupBox20.Controls.Add(label130);
-            groupBox20.Controls.Add(btnShowEntityAreaShape);
-            groupBox20.Controls.Add(btnFindAllHousing);
-            groupBox20.Controls.Add(label129);
-            groupBox20.Controls.Add(btnFindAllSubzone);
-            groupBox20.Controls.Add(label131);
-            groupBox20.Location = new System.Drawing.Point(12, 206);
-            groupBox20.Name = "groupBox20";
-            groupBox20.Size = new System.Drawing.Size(652, 157);
-            groupBox20.TabIndex = 61;
-            groupBox20.TabStop = false;
-            groupBox20.Text = "Areas";
+            label154.AutoSize = true;
+            label154.Location = new System.Drawing.Point(513, 213);
+            label154.Name = "label154";
+            label154.Size = new System.Drawing.Size(36, 15);
+            label154.TabIndex = 15;
+            label154.Text = "NPCs";
             // 
             // MainForm
             // 
@@ -8031,6 +8053,12 @@
             tpLocalizer.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)dgvLocalized).EndInit();
             tpMap.ResumeLayout(false);
+            groupBox20.ResumeLayout(false);
+            groupBox20.PerformLayout();
+            groupBox19.ResumeLayout(false);
+            groupBox19.PerformLayout();
+            groupBox18.ResumeLayout(false);
+            groupBox17.ResumeLayout(false);
             tpV1.ResumeLayout(false);
             tpV1.PerformLayout();
             tpAchievements.ResumeLayout(false);
@@ -8154,12 +8182,6 @@
             MM.PerformLayout();
             TBMain.ResumeLayout(false);
             TBMain.PerformLayout();
-            groupBox17.ResumeLayout(false);
-            groupBox18.ResumeLayout(false);
-            groupBox19.ResumeLayout(false);
-            groupBox19.PerformLayout();
-            groupBox20.ResumeLayout(false);
-            groupBox20.PerformLayout();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -8829,6 +8851,8 @@
         private System.Windows.Forms.GroupBox groupBox19;
         private System.Windows.Forms.GroupBox groupBox18;
         private System.Windows.Forms.GroupBox groupBox20;
+        private System.Windows.Forms.ListBox lbSpecialtyNpcs;
+        private System.Windows.Forms.Label label154;
     }
 }
 

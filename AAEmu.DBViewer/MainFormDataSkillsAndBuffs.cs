@@ -179,14 +179,18 @@ public partial class MainForm
             {
                 using (var command = connection.CreateCommand())
                 {
-                    command.CommandText = "SELECT * FROM npc_mount_skills ORDER BY id ASC";
+                    command.CommandText = "SELECT * FROM npc_mount_skills";
                     command.Prepare();
                     using (var reader = new SQLiteWrapperReader(command.ExecuteReader()))
                     {
+                        var columnNames = reader.GetColumnNames();
+                        var hasId = columnNames.Contains("id");
+                        var id = 0L;
                         while (reader.Read())
                         {
+                            id = hasId ? GetInt64(reader, "id") : id + 1;
                             var t = new GameNpcMountSkills();
-                            t.Id = GetInt64(reader, "id");
+                            t.Id = id;
                             t.NpcId = GetInt64(reader, "npc_id");
                             t.MountSkillId = GetInt64(reader, "mount_skill_id");
                             AaDb.DbNpcMountSkills.Add(t.Id, t);
@@ -226,14 +230,19 @@ public partial class MainForm
             {
                 using (var command = connection.CreateCommand())
                 {
-                    command.CommandText = "SELECT * FROM np_skills ORDER BY id ASC";
+                    command.CommandText = "SELECT * FROM np_skills";
                     command.Prepare();
                     using (var reader = new SQLiteWrapperReader(command.ExecuteReader()))
                     {
+                        var columns = reader.GetColumnNames();
+                        var hasId = columns.Contains("id");
+                        var id = 0L;
+
                         while (reader.Read())
                         {
+                            id = hasId ? GetInt64(reader, "id") : id + 1;
                             var t = new GameNpSkills();
-                            t.Id = GetInt64(reader, "id");
+                            t.Id = id;
                             t.OwnerId = GetInt64(reader, "owner_id");
                             t.OwnerType = GetString(reader, "owner_type"); // They are actually all "Npc"
                             t.SkillId = GetInt64(reader, "skill_id");

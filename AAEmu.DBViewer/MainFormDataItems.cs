@@ -175,14 +175,19 @@ public partial class MainForm
             {
                 using (var command = connection.CreateCommand())
                 {
-                    command.CommandText = "SELECT * FROM item_summon_mates ORDER BY id ASC";
+                    command.CommandText = "SELECT * FROM item_summon_mates";
                     command.Prepare();
                     using (var reader = new SQLiteWrapperReader(command.ExecuteReader()))
                     {
+                        var columns = reader.GetColumnNames();
+                        var hasId = columns.Contains("id");
+                        var id = 0L;
+
                         while (reader.Read())
                         {
+                            id = hasId ? GetInt64(reader, "id") : id + 1;
                             var t = new GameItemSummonMate();
-                            t.Id = GetInt64(reader, "id");
+                            t.Id = id;
                             t.ItemId = GetInt64(reader, "item_id");
                             t.NpcId = GetInt64(reader, "npc_id");
                             AaDb.DbItemSummonMates.Add(t.Id, t);
@@ -198,14 +203,19 @@ public partial class MainForm
             {
                 using (var command = connection.CreateCommand())
                 {
-                    command.CommandText = "SELECT * FROM item_summon_slaves ORDER BY id ASC";
+                    command.CommandText = "SELECT * FROM item_summon_slaves";
                     command.Prepare();
                     using (var reader = new SQLiteWrapperReader(command.ExecuteReader()))
                     {
+                        var columns = reader.GetColumnNames();
+                        var hasId = columns.Contains("id");
+                        var id = 0L;
+
                         while (reader.Read())
                         {
+                            id = hasId ? GetInt64(reader, "id") : id + 1;
                             var t = new GameItemSummonSlave();
-                            t.Id = GetInt64(reader, "id");
+                            t.Id = id;
                             t.ItemId = GetInt64(reader, "item_id");
                             t.SlaveId = GetInt64(reader, "slave_id");
                             AaDb.DbItemSummonSlaves.Add(t.Id, t);
